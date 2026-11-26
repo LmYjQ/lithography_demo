@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Engine · Inspection Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="product-name">Recipe Engine / Inspection Console</p>
+      <p class="recipe-name" id="recipeName">正在加载检测任务…</p>
+    </div>
+    <div class="job-readout">
+      <span class="status-dot" id="statusDot"></span>
+      <div><span id="jobState">就绪</span><small id="clock">0 ms</small></div>
+    </div>
+  </header>
+
+  <main class="console">
+    <section class="machine-panel" aria-labelledby="machineTitle">
+      <div class="machine-heading">
+        <div><h2 id="machineTitle">检测设备 · 3D 剖视</h2><p>从 Wafer 搬运、对准到扫描与图像处理</p></div>
+        <div class="machine-controls">
+          <button id="rotateMachine" class="scene-button">切换视角</button>
+          <button class="info-trigger" data-info="machine" aria-label="说明 3D 动画的模拟方式">i</button>
+        </div>
+      </div>
+      <div class="machine-body">
+        <canvas id="machineCanvas" role="img" aria-label="检测设备 3D 示意图" aria-describedby="machineActions"></canvas>
+        <div class="machine-actions" id="machineActions"></div>
+      </div>
+      <div class="transport">
+        <button id="playButton" class="play-button">开始回放</button>
+        <button id="nextStep" class="scene-button">下一事件</button>
+        <input id="timeSlider" type="range" min="0" value="0" step="1" aria-label="模拟时间">
+        <output id="timeOutput">0.0 s</output>
+      </div>
+    </section>
+
+    <section class="panel workflow-panel">
+      <div class="panel-heading">
+        <div><h1>执行计划</h1><p>Recipe 编译后的受控 Step</p></div>
+        <button class="info-trigger" data-info="plan" aria-label="说明执行计划的模拟方式">i</button>
+      </div>
+      <div id="dag" class="dag" aria-label="执行计划 DAG"></div>
+    </section>
+
+    <section class="wafer-panel">
+      <div class="wafer-header">
+        <div><h2>Wafer 观察区</h2><p id="waferSummary">尚未选择区域</p></div>
+        <div class="legend"><span class="scan-key"></span>扫描中 <span class="defect-key"></span>发现缺陷</div>
+      </div>
+      <div class="wafer-stage">
+        <div id="wafer" class="wafer" aria-label="模拟 Wafer Map"></div>
+      </div>
+      <div class="region-inspector" id="regionInspector">
+        <strong>请选择一个计划内的 Die</strong>
+        <span>这里会显示 Frame Manifest 和模拟缺陷详情。</span>
+      </div>
+    </section>
+
+    <aside class="panel telemetry-panel">
+      <div class="panel-heading">
+        <div><h2>设备边界</h2><p>逻辑状态，并非真实物理 Telemetry</p></div>
+        <button class="info-trigger" data-info="communication" aria-label="说明通信模拟方式">i</button>
+      </div>
+      <dl class="telemetry-list">
+        <div><dt>Stage</dt><dd id="stageState">原点</dd></div>
+        <div><dt>Electron Beam</dt><dd id="beamState">关闭</dd></div>
+        <div><dt>Detector</dt><dd id="detectorState">空闲</dd></div>
+        <div><dt>命令链路</dt><dd id="linkState">正常</dd></div>
+      </dl>
+      <h3>资源占用</h3>
+      <div class="resource-list" id="resources"></div>
+      <div class="boundary-note"><span>SIM</span><p>时间、设备运动和 Frame 均使用确定性的模拟数据替代。</p></div>
+    </aside>
+
+    <section class="timeline-panel">
+      <div class="event-window" id="eventWindow" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="popover" id="popover" role="tooltip" hidden></div>
+  <script src="run-data.js"></script>
+  <script src="machine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

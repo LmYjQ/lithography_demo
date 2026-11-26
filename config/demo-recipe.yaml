@@ -1,0 +1,20 @@
+recipe_id: INSPECT_DEMO_001
+version: 1
+wafer:
+  rows: 6
+  columns: 8
+  inspection_regions:
+    - id: R01
+      die: [1, 1]
+    - id: R02
+      die: [2, 1]
+    - id: R03
+      die: [3, 1]
+acquisition:
+  scan_duration_ms: 900
+processing:
+  duration_ms: 1400
+  defect_probability: 0.25
+simulation:
+  tick_ms: 100
+  seed: 20261123
